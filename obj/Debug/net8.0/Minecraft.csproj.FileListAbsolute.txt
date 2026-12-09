@@ -1,0 +1,14 @@
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.GeneratedMSBuildEditorConfig.editorconfig
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.AssemblyInfoInputs.cache
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.AssemblyInfo.cs
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.csproj.CoreCompileInputs.cache
+/home/et12alumno/Documentos/Minecraft/bin/Debug/net8.0/Minecraft
+/home/et12alumno/Documentos/Minecraft/bin/Debug/net8.0/Minecraft.deps.json
+/home/et12alumno/Documentos/Minecraft/bin/Debug/net8.0/Minecraft.runtimeconfig.json
+/home/et12alumno/Documentos/Minecraft/bin/Debug/net8.0/Minecraft.dll
+/home/et12alumno/Documentos/Minecraft/bin/Debug/net8.0/Minecraft.pdb
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.dll
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/refint/Minecraft.dll
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.pdb
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/Minecraft.genruntimeconfig.cache
+/home/et12alumno/Documentos/Minecraft/obj/Debug/net8.0/ref/Minecraft.dll
