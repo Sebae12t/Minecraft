@@ -126,13 +126,24 @@ public class Program
             return;
         }
 
-        if (cantidad > item.MaxStackSize)
+        int cantidadOriginal = cantidad;
+        while (cantidad > 0)
         {
-            Console.WriteLine($"Error: {item.Nombre} admite como máximo {item.MaxStackSize} por ranura.");
-            return;
+            var ranura = inventario.Find(r =>
+                r.Item.Id == item.Id && r.Cantidad < item.MaxStackSize);
+
+            if (ranura is not null)
+            {
+                cantidad = ranura.Agregar(cantidad);
+            }
+            else
+            {
+                int cantidadEnRanura = Math.Min(cantidad, item.MaxStackSize);
+                inventario.Add(new RanuraInventario(item, cantidadEnRanura));
+                cantidad -= cantidadEnRanura;
+            }
         }
 
-        inventario.Add(new RanuraInventario(item, cantidad));
-        Console.WriteLine($"Se agregó {item.Nombre} x{cantidad}.");
+        Console.WriteLine($"Se agregó {item.Nombre} x{cantidadOriginal}.");
     }
 }

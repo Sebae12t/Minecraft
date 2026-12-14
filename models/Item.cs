@@ -66,6 +66,18 @@ public class RanuraInventario
         Cantidad = cantidad;
     }
 
+    public int Agregar(int cantidad)
+    {
+        if (cantidad < 1)
+            throw new ArgumentOutOfRangeException(nameof(cantidad));
+
+        int espacioDisponible = Item.MaxStackSize - Cantidad;
+        int cantidadAgregada = Math.Min(cantidad, espacioDisponible);
+        Cantidad += cantidadAgregada;
+
+        return cantidad - cantidadAgregada;
+    }
+
     public void Mostrar()
     {
         Console.WriteLine($"- {Item.Nombre} x{Cantidad} ({Item.Tipo})");
