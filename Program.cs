@@ -35,7 +35,7 @@ public class Program
             new(4, "Pechera de Diamante" , TipoItem.Armadura, 1),
             new(5, "Escalera de Mano" , TipoItem.Bloque, 64),
             new(6, "Pantalones de Hierro" , TipoItem.Armadura, 1),
-            //Apartir de aca son consubibles y arrojables
+            //Apartir de aca son consubibles y arrojables no son crafteables
             new(7, "Manzana", TipoItem.Consumible, 64),
             new(8, "Ender Pearl", TipoItem.Recurso, 16),
             //Apartir de aca son Materiales para construir items
@@ -53,6 +53,19 @@ public class Program
             new(catalogo[4], 12), // 12 Escaleras de Mano
             new(catalogo[0], 1)   // 1 Pico de diamante
         };
+
+        var recetas = new List<Receta>
+        {
+            new(new[] { 9, 9, 9, 0, 10, 0, 0, 10, 0 }, catalogo[0], 1), // Crafteo de Pico de Diamante
+            new(new[] { 0, 11, 0, 0, 11, 0, 0, 10, 0 }, catalogo[1], 1), // Crafteo de Espada de Hierro
+            new(new[] { 9, 0, 9, 9, 9, 9, 9, 9, 9 }, catalogo[3], 1), // Crafteo de Pechera de diamante
+            new(new[] { 10, 0, 10, 10, 10, 10, 10, 0, 10 }, catalogo[4], 3), // Crafteo de Escalera de Mano
+            new(new[] { 11, 11, 11, 11, 0, 11, 11, 0, 11 }, catalogo[5], 1), // Craffteo de Pantalones de Hierro
+            new(new[] { 13, 13, 0, 0, 0, 0, 0, 0, 0 }, catalogo[9], 4, esSinForma: true), // Crafteo de Palos
+            new(new[] { 12, 0, 0, 0, 0, 0, 0, 0, 0 }, catalogo[12], 4, esSinForma: true) // Crafteo de Tablones de Roble
+        };
+
+        var mesa = new MesaDeCrafteo();
 
         while (true)
         {
@@ -77,7 +90,7 @@ public class Program
                     AgregarItem(catalogo, inventario);
                     break;
                 case "4":
-                    UsarMesaDeCrafteo(inventario);
+                    UsarMesaDeCrafteo(inventario, recetas, mesa);
                     break;
                 case "5":
                     return;
@@ -104,7 +117,8 @@ public class Program
         foreach (var ranura in inventario)
             ranura.Mostrar();
     }
-    static void UsarMesaDeCrafteo(List<RanuraInventario> inventario)
+
+    static void UsarMesaDeCrafteo(List<RanuraInventario> inventario, List<Receta> recetas, MesaDeCrafteo mesa)
     {
         Console.WriteLine("\n--- Inventario actual ---");
 
@@ -116,7 +130,21 @@ public class Program
 
         foreach (var ranura in inventario)
             ranura.Mostrar();
+
+        Console.WriteLine("\n--- Mesa de crafteo (3x3) ---");
+        Console.WriteLine("Ingrese el ID del ítem para cada slot (0 para vacío):");
+
+        int[] slotsMesa = new int[9];
+        for (int i = 0; i < 9; i++)
+        {
+            Console.Write($"Slot {i}: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+                slotsMesa[i] = id;
+        }
+
+        mesa.IntentarCraftear(slotsMesa, recetas, inventario);
     }
+
     static void MostrarCatalogo(List<MinecraftItem> catalogo)
     {
         Console.WriteLine("\n--- Catálogo ---");

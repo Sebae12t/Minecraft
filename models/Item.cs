@@ -81,8 +81,133 @@ public class RanuraInventario
         return cantidad - cantidadAgregada;
     }
 
+    public void Quitar(int cantidad)
+    {
+        if (cantidad < 1 || cantidad > Cantidad)
+            throw new ArgumentOutOfRangeException(nameof(cantidad));
+
+        Cantidad -= cantidad;
+    }
+
     public void Mostrar()
     {
         Console.WriteLine($"- {Item.Nombre} x{Cantidad} ({Item.Tipo})");
+    }
+}
+
+public class Receta
+{
+    public int[] Slots { get; }
+    public Item Resultado { get; }
+    public int CantidadResultado { get; }
+    public bool EsSinForma { get; }
+
+    public Receta(int[] slots, Item resultado, int cantidadResultado = 1, bool esSinForma = false)
+    {
+        Slots = slots;
+        Resultado = resultado;
+        CantidadResultado = cantidadResultado;
+        EsSinForma = esSinForma;
+    }
+}
+
+public class MesaDeCrafteo
+{
+    public Receta? BuscarReceta(int[] slotsMesa, List<Receta> recetas)
+    {
+        var ingredientesEnMesa = slotsMesa.Where(id => id != 0).OrderBy(id => id);
+
+        foreach (var receta in recetas)
+        {
+            if (receta.EsSinForma)
+            {
+                var ingredientesReceta = receta.Slots.Where(id => id != 0).OrderBy(id => id);
+                if (ingredientesEnMesa.SequenceEqual(ingredientesReceta))
+                    return receta;
+            }
+            else
+            {
+                if (receta.Slots.SequenceEqual(slotsMesa))
+                    return receta;
+            }
+        }
+        return null;
+    }
+
+    public bool IntentarCraftear(int[] slotsMesa, List<Receta> recetas, List<RanuraInventario> inventario)
+    {
+        Receta? receta = BuscarReceta(slotsMesa, recetas);
+        if (receta == null)
+        {
+            Console.WriteLine("No hay ninguna receta válida en la mesa.");
+            return false;
+        }
+
+        var materialesNecesarios = receta.Slots
+            .Where(id => id != 0)
+            .GroupBy(id => id)
+            .ToDictionary(grupo => grupo.Key, grupo => grupo.Count());
+
+        foreach (var material in materialesNecesarios)
+        {
+            int cantidadEnInventario = inventario
+                .Where(ranura => ranura.Item.Id == material.Key)
+                .Sum(ranura => ranura.Cantidad);
+
+            if (cantidadEnInventario < material.Value)
+            {
+                Console.WriteLine($"Faltan materiales (ID: {material.Key}). Necesitás {material.Value} y tenés {cantidadEnInventario}.");
+                return false;
+            }
+        }
+
+        foreach (var material in materialesNecesarios)
+        {
+            ConsumirDelInventario(inventario, material.Key, material.Value);
+        }
+
+        AgregarAlInventario(inventario, receta.Resultado, receta.CantidadResultado);
+        Console.WriteLine($"¡Crafteaste {receta.CantidadResultado}x {receta.Resultado.Nombre}!");
+        return true;
+    }
+
+    private void ConsumirDelInventario(List<RanuraInventario> inventario, int idItem, int cantidadAConsumir)
+    {
+        int restante = cantidadAConsumir;
+        for (int i = inventario.Count - 1; i >= 0 && restante > 0; i--)
+        {
+            if (inventario[i].Item.Id == idItem)
+            {
+                if (inventario[i].Cantidad <= restante)
+                {
+                    restante -= inventario[i].Cantidad;
+                    inventario.RemoveAt(i);
+                }
+                else
+                {
+                    inventario[i].Quitar(restante);
+                    restante = 0;
+                }
+            }
+        }
+    }
+
+    private void AgregarAlInventario(List<RanuraInventario> inventario, Item item, int cantidad)
+    {
+        int restante = cantidad;
+        while (restante > 0)
+        {
+            var ranura = inventario.Find(r => r.Item.Id == item.Id && r.Cantidad < item.MaxStackSize);
+            if (ranura is not null)
+            {
+                restante = ranura.Agregar(restante);
+            }
+            else
+            {
+                int cantidadEnRanura = Math.Min(restante, item.MaxStackSize);
+                inventario.Add(new RanuraInventario(item, cantidadEnRanura));
+                restante -= cantidadEnRanura;
+            }
+        }
     }
 }
