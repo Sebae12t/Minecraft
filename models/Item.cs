@@ -10,7 +10,10 @@ public enum TipoItem
     Herramienta,
     Arma,
     Armadura,
-    Consumible
+    Consumible,
+    Mineral,
+    MaterialDeFabricacion
+
 }
 
 public class Item

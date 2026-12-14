@@ -28,19 +28,30 @@ public class Program
     public static void Main()
     {
         var catalogo = new List<MinecraftItem>
-        {
+        {   //Aca son objetos fabricables
             new(1, "Pico de diamante", TipoItem.Herramienta, 1),
             new(2, "Espada de hierro", TipoItem.Arma, 1),
             new(3, "Bloque de tierra", TipoItem.Bloque, 64),
-            new(4, "Manzana", TipoItem.Consumible, 64),
-            new(5, "Ender Pearl", TipoItem.Recurso, 16)
-        };
+            new(4, "Pechera de Diamante" , TipoItem.Armadura, 1),
+            new(5, "Escalera de Mano" , TipoItem.Bloque, 64),
+            new(6, "Pantalones de Hierro" , TipoItem.Armadura, 1),
+            //Apartir de aca son consubibles y arrojables
+            new(7, "Manzana", TipoItem.Consumible, 64),
+            new(8, "Ender Pearl", TipoItem.Recurso, 16),
+            //Apartir de aca son Materiales para construir items
+            new(9, "Diamante" , TipoItem.Mineral, 64),
+            new(10, "Palo" , TipoItem.MaterialDeFabricacion, 64),
+            new(11, "Hierro" , TipoItem.Mineral, 64),
+            new(12, "Tronco de Roble" , TipoItem.Bloque, 64),
+            new(13, "Tablon de Roble" , TipoItem.Bloque, 64)
 
+        };
+ 
         var inventario = new List<RanuraInventario>
         {
-            new(catalogo[2], 32),
-            new(catalogo[3], 12),
-            new(catalogo[0], 1)
+            new(catalogo[2], 32), // 32 Bloques de tierra
+            new(catalogo[4], 12), // 12 Escaleras de Mano
+            new(catalogo[0], 1)   // 1 Pico de diamante
         };
 
         while (true)
@@ -50,7 +61,8 @@ public class Program
             Console.WriteLine("1. Ver inventario");
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
-            Console.WriteLine("4. Salir");
+            Console.WriteLine("4. Usar la mesa de crafteo");
+            Console.WriteLine("5. Salir");
             Console.Write("Seleccione una opción: ");
 
             switch (Console.ReadLine())
@@ -65,6 +77,9 @@ public class Program
                     AgregarItem(catalogo, inventario);
                     break;
                 case "4":
+                    UsarMesaDeCrafteo(inventario);
+                    break;
+                case "5":
                     return;
                 default:
                     Console.WriteLine("Opción no válida.");
@@ -89,7 +104,19 @@ public class Program
         foreach (var ranura in inventario)
             ranura.Mostrar();
     }
+    static void UsarMesaDeCrafteo(List<RanuraInventario> inventario)
+    {
+        Console.WriteLine("\n--- Inventario actual ---");
 
+        if (inventario.Count == 0)
+        {
+            Console.WriteLine("El inventario está vacío.");
+            return;
+        }
+
+        foreach (var ranura in inventario)
+            ranura.Mostrar();
+    }
     static void MostrarCatalogo(List<MinecraftItem> catalogo)
     {
         Console.WriteLine("\n--- Catálogo ---");
@@ -143,7 +170,7 @@ public class Program
                 cantidad -= cantidadEnRanura;
             }
         }
-
+                
         Console.WriteLine($"Se agregó {item.Nombre} x{cantidadOriginal}.");
     }
 }

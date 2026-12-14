@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/mnt/Datos/Repos/Minecraft/Minecraft.csproj": {}
+    "/home/et12alumno/Escritorio/s/Minecraft/Minecraft.csproj": {}
   },
   "projects": {
-    "/mnt/Datos/Repos/Minecraft/Minecraft.csproj": {
+    "/home/et12alumno/Escritorio/s/Minecraft/Minecraft.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/mnt/Datos/Repos/Minecraft/Minecraft.csproj",
+        "projectUniqueName": "/home/et12alumno/Escritorio/s/Minecraft/Minecraft.csproj",
         "projectName": "Minecraft",
-        "projectPath": "/mnt/Datos/Repos/Minecraft/Minecraft.csproj",
+        "projectPath": "/home/et12alumno/Escritorio/s/Minecraft/Minecraft.csproj",
         "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/mnt/Datos/Repos/Minecraft/obj/",
+        "outputPath": "/home/et12alumno/Escritorio/s/Minecraft/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/et12alumno/.nuget/NuGet/NuGet.Config"
@@ -20,7 +20,6 @@
           "net8.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -33,13 +32,7 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.100"
+        }
       },
       "frameworks": {
         "net8.0": {
@@ -55,18 +48,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.NETCore.App.Host.linux-x64",
-              "version": "[8.0.34, 8.0.34]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.126/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

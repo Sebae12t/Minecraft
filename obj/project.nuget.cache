@@ -1,10 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0ylNO6iH8sw=",
+  "dgSpecHash": "+PvdsAd1ggcKvLKvXnBEoOGm/lZdbqgOfP9ExC0XMC6HyDGYU0q7gRtI58AnGYVkxErKfmpxZAN2la3EnnaBYg==",
   "success": true,
-  "projectFilePath": "/mnt/Datos/Repos/Minecraft/Minecraft.csproj",
-  "expectedPackageFiles": [
-    "/home/et12alumno/.nuget/packages/microsoft.netcore.app.host.linux-x64/8.0.34/microsoft.netcore.app.host.linux-x64.8.0.34.nupkg.sha512"
-  ],
+  "projectFilePath": "/home/et12alumno/Escritorio/s/Minecraft/Minecraft.csproj",
+  "expectedPackageFiles": [],
   "logs": []
 }
