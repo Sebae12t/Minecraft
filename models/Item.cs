@@ -2,83 +2,97 @@ using System.Data.Common;
 using System.Dynamic;
 
 namespace models;
-
+public enum RefTipo
+{
+    Herramienta,
+    Arma,
+    Armadura,
+    Bloque,
+    Recursos,
+    Mineral,
+    Consumible,
+    MaterialDeFabricacion,
+    Arrojable        
+}
 
 public abstract class Item
 {
     public int Id { get; }
     public string Nombre { get; }
+  
+    public RefTipo Tipo {get; }
+
     public int MaxStackSize { get; }
 
     public bool EsStackeable => MaxStackSize > 1;
 
-    public Item(int id, string nombre, int maxStackSize)
+    public Item(int id, string nombre, int maxStackSize, RefTipo tipo)
     {
         if (string.IsNullOrWhiteSpace(nombre))
-            throw new ArgumentException("El nombre no puede estar vacío.");
-
+            throw new ArgumentException("El nombre no puede estar vacío.");   
         if (maxStackSize != 1 || maxStackSize != 16 || maxStackSize != 64 )
-            throw new ArgumentOutOfRangeException(nameof(maxStackSize), "El stack máximo debe ser al menos 1.");
+            throw new ArgumentOutOfRangeException(nameof(maxStackSize), "El stack máximo debe ser 1 o 16 o 64.");
 
         Id = id;
         Nombre = nombre.Trim();
         MaxStackSize = maxStackSize;
+        Tipo = tipo;
     }
 
 // Clases Hijas
 
     public class Herramienta : Item // 1- Clase hija de Herramientas
     {
-        public Herramienta(int id, string nombre) : base(id, nombre , 1)
+        public Herramienta(int id, string nombre ,RefTipo tipo ) : base(id, nombre , 1, tipo)
         {
             
         }
     }
     public class Armadura : Item // 2- Clase hija de Armaduras
     {
-        public Armadura(int id, string nombre) : base(id, nombre , 1)
+        public Armadura(int id, string nombre, RefTipo tipo ) : base(id, nombre , 1, tipo)
         {
             
         }
     }
     public class Arma : Item // 3- Clase hija de Armas
     {
-        public Arma(int id, string nombre) : base(id, nombre , 1)
+        public Arma(int id, string nombre, RefTipo tipo ) : base(id, nombre , 1, tipo)
         {
             
         }
     }
     public class Bloque : Item // 4- Clase hija de Bloques
     {
-        public Bloque(int id, string nombre) : base(id, nombre , 64)
+        public Bloque(int id, string nombre, RefTipo tipo ) : base(id, nombre , 64, tipo)
         {
             
         }
     }
     public class Recursos : Item // 5- Clase hija de Recursos
     {
-        public Recursos(int id, string nombre) : base(id, nombre , 64)
+        public Recursos(int id, string nombre, RefTipo tipo ) : base(id, nombre , 64, tipo)
         {
             
         }
     }
     public class Mineral : Item // 6- Clase hija de Minerales
     {
-        public Mineral(int id, string nombre) : base(id, nombre , 64)
+        public Mineral(int id, string nombre, RefTipo tipo ) : base(id, nombre , 64, tipo)
         {
             
         }
     }
     public class Consumible : Item // 7- Clase hija de Consumibles 
     {
-        public Consumible(int id, string nombre) : base(id, nombre , 64)
+        public Consumible(int id, string nombre, RefTipo tipo ) : base(id, nombre , 64, tipo)
         {
             
         }
     }
     public class MaterialDeFabricacion : Item // 8- Clase hija de Materiales para craftear 
     {
-        public MaterialDeFabricacion(int id, string nombre) : base(id, nombre , 64)
+        public MaterialDeFabricacion(int id, string nombre, RefTipo tipo ) : base(id, nombre , 64, tipo)
         {
             
         }
@@ -86,7 +100,7 @@ public abstract class Item
     public class Arrojable : Item // 9- Clase hija de Arrojale - tirarlos a 
 
     {
-        public Arrojable(int id, string nombre) : base(id, nombre , 16)
+        public Arrojable(int id, string nombre, RefTipo tipo ) : base(id, nombre , 16, tipo)
         {
 
         }
