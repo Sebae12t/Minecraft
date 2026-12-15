@@ -3,40 +3,93 @@ using System.Dynamic;
 
 namespace models;
 
-public enum TipoItem
-{
-    Bloque,
-    Recurso,
-    Herramienta,
-    Arma,
-    Armadura,
-    Consumible,
-    Mineral,
-    MaterialDeFabricacion
 
-}
-
-public class Item
+public abstract class Item
 {
     public int Id { get; }
     public string Nombre { get; }
-    public TipoItem Tipo { get; }
     public int MaxStackSize { get; }
 
     public bool EsStackeable => MaxStackSize > 1;
 
-    public Item(int id, string nombre, TipoItem tipo, int maxStackSize)
+    public Item(int id, string nombre, int maxStackSize)
     {
         if (string.IsNullOrWhiteSpace(nombre))
             throw new ArgumentException("El nombre no puede estar vacío.");
 
-        if (maxStackSize < 1)
+        if (maxStackSize != 1 || maxStackSize != 16 || maxStackSize != 64 )
             throw new ArgumentOutOfRangeException(nameof(maxStackSize), "El stack máximo debe ser al menos 1.");
 
         Id = id;
         Nombre = nombre.Trim();
-        Tipo = tipo;
         MaxStackSize = maxStackSize;
+    }
+
+// Clases Hijas
+
+    public class Herramienta : Item // 1- Clase hija de Herramientas
+    {
+        public Herramienta(int id, string nombre) : base(id, nombre , 1)
+        {
+            
+        }
+    }
+    public class Armadura : Item // 2- Clase hija de Armaduras
+    {
+        public Armadura(int id, string nombre) : base(id, nombre , 1)
+        {
+            
+        }
+    }
+    public class Arma : Item // 3- Clase hija de Armas
+    {
+        public Arma(int id, string nombre) : base(id, nombre , 1)
+        {
+            
+        }
+    }
+    public class Bloque : Item // 4- Clase hija de Bloques
+    {
+        public Bloque(int id, string nombre) : base(id, nombre , 64)
+        {
+            
+        }
+    }
+    public class Recursos : Item // 5- Clase hija de Recursos
+    {
+        public Recursos(int id, string nombre) : base(id, nombre , 64)
+        {
+            
+        }
+    }
+    public class Mineral : Item // 6- Clase hija de Minerales
+    {
+        public Mineral(int id, string nombre) : base(id, nombre , 64)
+        {
+            
+        }
+    }
+    public class Consumible : Item // 7- Clase hija de Consumibles 
+    {
+        public Consumible(int id, string nombre) : base(id, nombre , 64)
+        {
+            
+        }
+    }
+    public class MaterialDeFabricacion : Item // 8- Clase hija de Materiales para craftear 
+    {
+        public MaterialDeFabricacion(int id, string nombre) : base(id, nombre , 64)
+        {
+            
+        }
+    }
+    public class Arrojable : Item // 9- Clase hija de Arrojale - tirarlos a 
+
+    {
+        public Arrojable(int id, string nombre) : base(id, nombre , 16)
+        {
+
+        }
     }
 
     public void MostrarInformacion()
