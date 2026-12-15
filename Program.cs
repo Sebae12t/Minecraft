@@ -2,49 +2,25 @@ using System;
 using models;
 using MinecraftItem = models.Item;
 
-public abstract class Item
-{
-    public string Nombre { get; set; }
-    public int MaxStack { get; set; }
-    
-    // Si MaxStack es mayor a 1 automáticamente sabemos que es stackeable
-    public bool EsStackeable => MaxStack > 1;
-
-    protected Item(string nombre, int maxStack)
-    {
-        Nombre = nombre;
-        MaxStack = maxStack;
-    }
-
-    // Método base que cada tipo de ítem puede personalizar al usarse
-    public virtual void Usar()
-    {
-        Console.WriteLine($"Usando {Nombre}.");
-    }
-}
-
 public class Program
 {
     public static void Main()
     {
         var catalogo = new List<MinecraftItem>
-        {   //Aca son objetos fabricables
-            new(1, "Pico de diamante", TipoItem.Herramienta, 1),
-            new(2, "Espada de hierro", TipoItem.Arma, 1),
-            new(3, "Bloque de tierra", TipoItem.Bloque, 64),
-            new(4, "Pechera de Diamante" , TipoItem.Armadura, 1),
-            new(5, "Escalera de Mano" , TipoItem.Bloque, 64),
-            new(6, "Pantalones de Hierro" , TipoItem.Armadura, 1),
-            //Apartir de aca son consubibles y arrojables no son crafteables
-            new(7, "Manzana", TipoItem.Consumible, 64),
-            new(8, "Ender Pearl", TipoItem.Recurso, 16),
-            //Apartir de aca son Materiales para construir items
-            new(9, "Diamante" , TipoItem.Mineral, 64),
-            new(10, "Palo" , TipoItem.MaterialDeFabricacion, 64),
-            new(11, "Hierro" , TipoItem.Mineral, 64),
-            new(12, "Tronco de Roble" , TipoItem.Bloque, 64),
-            new(13, "Tablon de Roble" , TipoItem.Bloque, 64)
-
+        {
+            new Herramienta(1, "Pico de diamante"),
+            new Arma(2, "Espada de hierro"),
+            new Bloque(3, "Bloque de tierra"),
+            new Armadura(4, "Pechera de Diamante"),
+            new Bloque(5, "Escalera de Mano"),
+            new Armadura(6, "Pantalones de Hierro"),
+            new Consumible(7, "Manzana"),
+            new Arrojable(8, "Ender Pearl"),
+            new Mineral(9, "Diamante"),
+            new MaterialDeFabricacion(10, "Palo"),
+            new Mineral(11, "Hierro"),
+            new Bloque(12, "Tronco de Roble"),
+            new Bloque(13, "Tablon de Roble")
         };
  
         var inventario = new List<RanuraInventario>
@@ -75,7 +51,8 @@ public class Program
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
             Console.WriteLine("4. Usar la mesa de crafteo");
-            Console.WriteLine("5. Salir");
+            Console.WriteLine("5. Usar un ítem");
+            Console.WriteLine("6. Salir");
             Console.Write("Seleccione una opción: ");
 
             switch (Console.ReadLine())
@@ -93,6 +70,9 @@ public class Program
                     UsarMesaDeCrafteo(inventario, recetas, mesa);
                     break;
                 case "5":
+                    UsarItem(catalogo);
+                    break;
+                case "6":
                     return;
                 default:
                     Console.WriteLine("Opción no válida.");
@@ -153,6 +133,25 @@ public class Program
         {
             item.MostrarInformacion();
             Console.WriteLine();
+        }
+    }
+
+    static void UsarItem(List<MinecraftItem> catalogo)
+    {
+        MostrarCatalogo(catalogo);
+        Console.Write("Ingrese el ID del ítem: ");
+
+        if (int.TryParse(Console.ReadLine(), out int id))
+        {
+            MinecraftItem? item = catalogo.Find(i => i.Id == id);
+            if (item is not null)
+                item.Usar();
+            else
+                Console.WriteLine("No existe un ítem con ese ID.");
+        }
+        else
+        {
+            Console.WriteLine("ID no válido.");
         }
     }
 
